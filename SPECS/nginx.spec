@@ -30,7 +30,7 @@
 Name:              nginx
 Epoch:             1
 Version:           1.20.0
-Release:           3%{?dist}
+Release:           4%{?dist}
 
 Summary:           A high performance web server and reverse proxy server
 Group:             System Environment/Daemons
@@ -539,6 +539,9 @@ fi
 %{nginx_srcdir}/
 
 %changelog
+* Wed Dec  1 2021 Joe Orton <jorton@redhat.com> - 1:1.20.0-4
+- add delaycompress to logrotate config (#2015243)
+
 * Fri Sep 10 2021 Luboš Uhliarik <luhliari@redhat.com> - 1:1.20.0-3
 - Add -mod-devel subpackage for building external nginx modules (Neal Gompa)
   Resolves: #1991787
