@@ -41,7 +41,7 @@
 Name:              nginx
 Epoch:             1
 Version:           1.20.1
-Release:           8%{?dist}
+Release:           9%{?dist}
 
 Summary:           A high performance web server and reverse proxy server
 # BSD License (two clause)
@@ -584,6 +584,9 @@ fi
 
 
 %changelog
+* Thu Dec  2 2021 Joe Orton <jorton@redhat.com> - 1:1.20.1-9
+- add delaycompress to logrotate config (#2015250)
+
 * Wed Sep 22 2021 Luboš Uhliarik <luhliari@redhat.com> - 1:1.20.1-8
 - Resolves: #2007019 - use proper wording in error pages
 
