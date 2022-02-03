@@ -29,8 +29,8 @@
 
 Name:              nginx
 Epoch:             1
-Version:           1.20.0
-Release:           4%{?dist}
+Version:           1.20.1
+Release:           1%{?dist}
 
 Summary:           A high performance web server and reverse proxy server
 Group:             System Environment/Daemons
@@ -539,6 +539,9 @@ fi
 %{nginx_srcdir}/
 
 %changelog
+* Tue Dec 21 2021 Joe Orton <jorton@redhat.com> - 1:1.20.1-1
+- rebase to 1.20.1 (addressing CVE-2021-23017)
+
 * Wed Dec  1 2021 Joe Orton <jorton@redhat.com> - 1:1.20.0-4
 - add delaycompress to logrotate config (#2015243)
 
