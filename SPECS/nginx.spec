@@ -41,7 +41,7 @@
 Name:              nginx
 Epoch:             1
 Version:           1.20.1
-Release:           9%{?dist}
+Release:           10%{?dist}
 
 Summary:           A high performance web server and reverse proxy server
 # BSD License (two clause)
@@ -84,6 +84,9 @@ Patch3:            0004-Set-proper-compiler-optimalization-level-O2-for-perl.pat
 
 # downstream patch for RHEL - https://bugzilla.redhat.com/show_bug.cgi?id=2006420
 Patch4:            0005-Init-openssl-engine-properly.patch
+
+# upstream patch - fixing ALPACA(CVE-2021-3618) security issue - https://bugzilla.redhat.com/show_bug.cgi?id=1975623
+Patch5:            0006-Fix-ALPACA-security-issue.patch
 
 BuildRequires:     make
 BuildRequires:     gcc
@@ -584,6 +587,10 @@ fi
 
 
 %changelog
+* Wed Feb 02 2022 Luboš Uhliarik <luhliari@redhat.com> - 1:1.20.1-10
+- Resolves: #1975747 - CVE-2021-3618 nginx: ALPACA: Application Layer Protocol
+  Confusion - Analyzing and Mitigating Cracks in TLS Authentication
+
 * Thu Dec  2 2021 Joe Orton <jorton@redhat.com> - 1:1.20.1-9
 - add delaycompress to logrotate config (#2015250)
 
